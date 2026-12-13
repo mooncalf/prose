@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by a screenshot of the editor, a screenshot of readers' changes and comments under review, the features, a download section and the beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Prose is a Mac app for writing a long book, from first chapter to finished book.">
+<meta name="description" content="Prose is a Mac app for writing a long book, from first idea to finished book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -242,7 +242,7 @@ footer .fl a:hover{color:#fff}
 <header class="hero band" id="top">
  <div class="wrap">
   <div>
-   <h1>From first chapter to finished book.</h1>
+   <h1>From first idea to finished book.</h1>
    <p class="lede">Prose is a Mac app for novels, non-fiction and theses. Shape the book on the corkboard, write on a calm page, send chapters to your readers and review their notes, then export the finished book as a print PDF, EPUB or Word file.</p>
    <div class="ctas">
     <a class="btn primary" href="#get">Get Prose</a>
@@ -251,16 +251,16 @@ footer .fl a:hover{color:#fff}
    <p class="small meta">A beta for friends · macOS on Apple silicon</p>
   </div>
   <div>
-   <div class="win" role="img" aria-label="Prose's window: a binder of chapters on the left and a chapter being written on the right, with a fountain pen nib writing the last line.">
-    <div class="bar"><i></i><i></i><i></i><span>Demo Novel — Chapter 1 – The Lamp Goes Dark</span></div>
+   <div class="win" role="img" aria-label="Prose's window: a binder on the left and, on the right, a page listing what sets Prose apart: the draft cycle with Word's Track Changes, Scrivener's best ideas, and Claude as a reader, with a fountain pen nib writing the last line.">
+    <div class="bar"><i></i><i></i><i></i><span>Prose — What Sets It Apart</span></div>
     <div class="body">
      <div class="side">
       <div class="f">Manuscript</div>
-      <div class="d1">▾ Part One</div>
-      <div class="d2 on">Chapter 1 – The Lamp Goes Dark</div>
-      <div class="d2">Chapter 2 – A Stranger with Maps</div>
-      <div class="d2">Chapter 3 – What the Keeper Knew</div>
-      <div class="d1">▸ Part Two</div>
+      <div class="d1">▾ Why Prose</div>
+      <div class="d2 on">What Sets It Apart</div>
+      <div class="d2">The Draft Cycle</div>
+      <div class="d2">From Scrivener</div>
+      <div class="d2">Claude as a Reader</div>
       <div class="f" style="margin-top:10px">Characters</div>
       <div class="d1"><b style="background:#6a9fd4"></b>Mara Quill</div>
       <div class="d1"><b style="background:#d4a24a"></b>Bram Quill</div>
@@ -269,12 +269,13 @@ footer .fl a:hover{color:#fff}
       <div class="f">Research</div>
      </div>
      <div class="ed">
-      <h4>The Lamp Goes Dark</h4>
-      <h5>The storm</h5>
-      <p>The storm came in sideways, the way it always did on Gullhaven. Mara Quill climbed the hundred and twelve steps of the lighthouse with a lantern in her teeth and found the great lamp <b>cold</b>.</p>
-      <p>Her father, <span class="wl">Bram Quill</span>, was nowhere in the tower.</p>
-      <h5>The reef</h5>
-      <p><span id="typed">Out past the point, a ship’s bell rang once, then twice, then not at all.</span><span class="caret"><span class="pen"><svg aria-hidden="true"><use href="#nib-up"/></svg></span></span></p>
+      <h4>What sets Prose apart</h4>
+      <h5>The draft cycle</h5>
+      <p>Send a chapter out as a Word file. Every reader’s <b>Track Changes</b> and comments come straight back into Prose, credited to whoever made them.</p>
+      <h5>Scrivener’s best ideas</h5>
+      <p>Binder, corkboard, Flow and composition mode, all on plain Markdown files.</p>
+      <h5>Claude as a reader</h5>
+      <p><span id="typed">The <span class="wl">Prose Companion</span> connects your Claude account, and its notes land in the margin.</span><span class="caret"><span class="pen"><svg aria-hidden="true"><use href="#nib-up"/></svg></span></span></p>
      </div>
      <div class="status"><span>Formatted</span><span>412 of 2,000 words</span><span class="meter"><i></i></span></div>
     </div>
@@ -494,11 +495,17 @@ footer .fl a:hover{color:#fff}
  const text=el.textContent;
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!still){
-  el.textContent='';
+  // type into each text node in turn, so styled words (like a link) keep their style
+  const nodes=[];
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode())nodes.push([walk.currentNode,walk.currentNode.nodeValue]);
+  nodes.forEach(([n])=>n.nodeValue='');
   let i=0;
   const step=()=>{
    if(i>=text.length)return;
-   el.textContent=text.slice(0,++i);
+   i++;
+   let left=i;
+   for(const [n,full] of nodes){n.nodeValue=full.slice(0,Math.max(0,left));left-=full.length}
    const c=text[i-1];
    setTimeout(step,c===','?320:c===' '?90:45+Math.random()*70);
   };

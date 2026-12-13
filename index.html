@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prose website</title>
+<meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by the app's ideas, features, a download section and its beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Prose is a Mac app for long writing, in plain Markdown files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfcfa,#2a231c);--ink:light-dark(#1f1d1a,#ece3d4);--muted:light-dark(#6f6b64,#a8957a);--faint:light-dark(#a8a39a,#75654f);
+--accent:light-dark(#c8553d,#e07a5f);--on-accent:light-dark(#fff,#2a231c);--line:light-dark(rgba(0,0,0,.09),rgba(255,230,190,.11));
+--hero:light-dark(#f2ece2,#1f1a15);--side:light-dark(#f4f0e9,#251f18);--cork:light-dark(#efe7da,#231d17);--card:light-dark(#fffdf8,#342b22);
+--link:light-dark(#3f6fb5,#9ab8d6);--sel:light-dark(rgba(0,0,0,.07),rgba(255,230,190,.1));--del:light-dark(#b23a2a,#f08a72);--ins:light-dark(#2f7a4f,#8fcf9f);
+--foot:light-dark(#1f1d1a,#17130f);--foot-ink:#ece3d4;
+--serif:'Iowan Old Style','Charter','Source Serif 4',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--mono:'SF Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.08}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.sans{font-family:var(--sans)}
+.small{font:14px/1.5 var(--sans);color:var(--muted)}
+
+/* Lamplight: an accent rule under each heading that fades out by the middle */
+h2{font-size:clamp(30px,3.6vw,44px);padding-bottom:.35em;margin-bottom:.7em;background:linear-gradient(to right,var(--accent),transparent 50%) left bottom/100% 2px no-repeat}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ h2{animation:rule linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+ @keyframes rule{from{background-size:0% 2px}to{background-size:100% 2px}}}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--hero) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;font:15px var(--sans)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:600 21px var(--serif)}
+.brand svg{width:15px;height:30px;color:var(--ink);--cut:var(--hero)}
+.tag{font:500 12px var(--sans);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:99px;padding:2px 9px}
+nav .links{margin-left:auto;display:flex;gap:clamp(12px,2.5vw,28px)}
+nav .links a{text-decoration:none;color:var(--muted);padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{background:var(--hero);padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;gap:clamp(40px,5vw,72px);align-items:center}
+@media(min-width:980px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--muted);margin-top:22px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.meta{margin-top:22px}
+
+/* drawn app window */
+.win{container-type:inline-size;position:relative;background:var(--bg);border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 30px 60px -28px rgba(40,25,10,.45),0 8px 18px -10px rgba(40,25,10,.25);font-family:var(--sans)}
+.bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--side);border-radius:12px 12px 0 0}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ec6a5e}.bar i+i{background:#f4bf4f}.bar i+i+i{background:#61c554}
+.bar span{flex:1;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:52px}
+.body{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr)}
+.side{background:var(--side);border-right:1px solid var(--line);padding:14px 8px;font-size:13px;border-radius:0 0 0 12px}
+.side div{padding:4px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.side .f{color:var(--muted);font-weight:600}
+.side .on{background:var(--sel)}
+.side .d1{padding-left:20px}.side .d2{padding-left:34px}
+.side b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.ed{padding:clamp(22px,4cqi,40px) clamp(20px,6cqi,56px) 20px;font:clamp(14px,2.6cqi,16px)/1.65 var(--serif)}
+.ed h4{font-size:1.75em;line-height:1.1;margin:0 0 .5em;padding-bottom:.25em;background:linear-gradient(to right,var(--accent),transparent 50%) left bottom/100% 2px no-repeat}
+.ed h5{font-size:1.15em;margin:1.1em 0 .35em;background:linear-gradient(to right,var(--accent),transparent 50%) left bottom/100% 1.5px no-repeat;padding-bottom:.2em}
+.ed p+p{margin-top:.7em}
+.ed .wl{color:var(--link);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:2px}
+.status{display:flex;align-items:center;gap:12px;justify-content:flex-end;border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--muted);grid-column:1/-1}
+.status .meter{width:80px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.status .meter i{display:block;height:100%;width:21%;background:var(--accent)}
+@container (max-width:540px){.body{grid-template-columns:1fr}.side{display:none}.bar span{padding-right:0}}
+
+/* the pen, anchored to the caret so it follows the writing */
+.caret{position:relative;display:inline-block;width:0;height:1.15em;vertical-align:-.2em}
+.caret::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pen{position:absolute;left:1px;bottom:-2px;width:clamp(48px,6.8vw,84px);aspect-ratio:168/345;transform-origin:50% 98.6%;transform:translate(-50%,1.4%) rotate(44deg);pointer-events:none;color:var(--ink);--cut:var(--bg);filter:drop-shadow(14px 12px 0 rgba(40,25,10,.10));z-index:2}
+.pen svg{display:block;width:100%;height:100%}
+.note{margin-top:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.caret::before{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+/* three ideas */
+.ideas{display:grid;gap:clamp(32px,5vw,72px);align-items:start}
+@media(min-width:900px){.ideas{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.idea{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px}
+.idea+.idea{margin-top:28px}
+.idea svg{width:13px;height:26px;margin:6px auto 0;color:var(--accent);--cut:var(--bg)}
+.idea h3{font-size:22px;grid-column:2}
+.idea p{grid-column:2;color:var(--muted);max-width:36em}
+.tree{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font:14px/1.9 var(--mono);overflow-x:auto}
+.tree div{white-space:nowrap}
+.tree .dim{color:var(--faint)}
+.tree .lbl{font:13px var(--sans);color:var(--accent);margin-left:10px}
+.tree .sync{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font:14px var(--sans);color:var(--muted);white-space:normal}
+
+/* features */
+.feat{background:var(--cork)}
+.show{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.show article{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+.show h3{font-size:24px}
+.show p{color:var(--muted);font-size:16px}
+.vig{border-radius:10px;padding:16px;font:13px/1.6 var(--serif);flex:1;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.v-flow{background:var(--card);border:1px solid var(--line)}
+.v-flow .dv{display:flex;align-items:center;gap:10px;margin:12px 0;font:12px var(--sans);color:var(--accent);white-space:nowrap}
+.v-flow .dv::before,.v-flow .dv::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.v-cork{background:var(--cork) radial-gradient(color-mix(in srgb,var(--ink) 12%,transparent) 1px,transparent 1.4px) 0 0/14px 14px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:center}
+.lane{display:flex;flex-direction:column;gap:7px}
+.lane>span{font:600 11px var(--sans);color:var(--muted)}
+.cd{background:var(--card);border-radius:6px;padding:7px 8px;font:11.5px/1.35 var(--sans);box-shadow:0 2px 5px -2px rgba(40,25,10,.3)}
+.cd b{display:block;font-weight:600;margin-bottom:2px}
+.cd.c1{box-shadow:inset 3px 0 0 #6a9fd4,0 2px 5px -2px rgba(40,25,10,.3)}.cd.c2{box-shadow:inset 3px 0 0 #d4a24a,0 2px 5px -2px rgba(40,25,10,.3)}.cd.c3{box-shadow:inset 3px 0 0 #8bb174,0 2px 5px -2px rgba(40,25,10,.3)}
+.v-rev{background:var(--card);border:1px solid var(--line);gap:12px}
+.v-rev del{color:var(--del);text-decoration-thickness:1.5px}
+.v-rev ins{color:var(--ins);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.v-rev mark{background:color-mix(in srgb,#f0be50 35%,transparent);color:inherit;border-radius:2px}
+.bub{font:12.5px/1.45 var(--sans);background:var(--side);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.bub b{font-weight:600}
+.acts{display:flex;gap:6px;font:600 12px var(--sans)}
+.acts span{padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+.acts span:first-child{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.more{display:grid;gap:30px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:clamp(40px,5vw,64px)}
+.more h3{font-size:19px;margin-bottom:6px;display:flex;align-items:baseline;gap:8px}
+.more p{color:var(--muted);font-size:16px}
+
+/* scrivener */
+.scriv .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.scriv .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scriv h2{margin-bottom:.5em}
+.scriv p{color:var(--muted);max-width:34em}
+.flowrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:15px var(--sans)}
+.flowrow span{background:var(--side);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+.flowrow i{color:var(--accent);font-style:normal}
+.menu{font:14px var(--sans);color:var(--ink);background:var(--side);border-radius:6px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+
+/* get prose */
+.get{background:var(--hero)}
+.gets{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.gets article{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
+.gets .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);display:grid;place-items:center}
+.gets .ic svg{width:24px;height:24px}
+.gets h3{font-size:24px}
+.gets p{color:var(--muted);font-size:16px;flex:1}
+.gets .btn{align-self:flex-start}
+.soon{font:600 12px var(--sans);color:var(--muted);background:var(--side);border-radius:99px;padding:3px 10px;align-self:flex-start}
+.gate{margin-top:24px;max-width:60em}
+
+/* status */
+.stand{display:grid;gap:clamp(28px,4vw,56px)}
+@media(min-width:900px){.stand{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.stand .big{font-size:clamp(44px,6vw,72px);line-height:1;color:var(--accent);font-weight:600}
+.stand .big+p{margin-top:10px;color:var(--muted)}
+.road{display:grid;gap:0}
+.road div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.road div:last-child{border-bottom:1px solid var(--line)}
+.road b{font:600 14px var(--sans);color:var(--muted);padding-top:3px}
+
+/* footer: the nib at rest */
+footer.band{background:var(--foot);color:var(--foot-ink);position:relative;overflow:hidden;padding-bottom:0}
+footer .wrap{display:grid;gap:24px;align-items:end;min-height:280px}
+@media(min-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) auto}}
+footer h2{background:none;padding:0;margin:0 0 10px;font-size:clamp(28px,3.4vw,40px)}
+footer p{color:#b5aa98;font-size:16px;max-width:30em}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:14px var(--sans);padding-bottom:clamp(40px,5vw,64px)}
+footer .fl a{color:#d8cdbb;text-decoration:none;padding:8px 0}
+footer .fl a:hover{color:#fff}
+.rest{width:clamp(120px,16vw,190px);aspect-ratio:168/348;color:#e07a5f;--cut:var(--foot);margin-bottom:-18%;justify-self:center}
+.rest svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="nibart">
+   <path fill="currentColor" d="M256,79C252,79 250,82.5 249.2,87L247.2,98.5C246.8,101 245.8,103.6 244.9,107C235,149 213,182 188.5,214C174.7188,232 174,248 177.5,266C184.4665,301.8279 195.5031,336.7064 198.2334,369H313.7666C316.4969,336.7064 327.5335,301.8279 334.5,266C338,248 337.2812,232 323.5,214C299,182 277,149 267.1,107C266.2,103.6 265.2,101 264.8,98.5L262.8,87C262,82.5 260,79 256,79Z"/>
+   <path fill="currentColor" d="M192.8,383H319.2C323.5,383 325.9,389.1 325.9,397.8C325.9,407.3 323.4,415 318.2,415H193.8C188.6,415 186.1,407.3 186.1,397.8C186.1,389.1 188.5,383 192.8,383Z"/>
+   <path style="fill:var(--cut)" d="M253.5,78H258.5L262,250H250Z"/>
+   <circle style="fill:var(--cut)" cx="256" cy="250" r="16"/>
+  </g>
+  <symbol id="nib-up" viewBox="172 72 168 348"><use href="#nibart"/></symbol>
+  <symbol id="nib-down" viewBox="172 75 168 345"><g transform="rotate(180 256 247)"><use href="#nibart"/></g></symbol>
+ </defs>
+</svg>
+
+<nav aria-label="Main">
+ <div class="wrap band" style="padding-block:0">
+  <a class="brand" href="#top" aria-label="Prose, home"><svg aria-hidden="true"><use href="#nib-up"/></svg>Prose</a>
+  <span class="tag">Beta</span>
+  <div class="links"><a href="#features">Features</a><a href="#get">Get Prose</a></div>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Write your book in plain Markdown.</h1>
+   <p class="lede">Prose is a Mac app for long work: novels, non-fiction, theses. It gives you Scrivener’s binder, corkboard and drafts around a calm, modern editor, and keeps every word in ordinary files you own.</p>
+   <div class="ctas">
+    <a class="btn primary" href="#get">Get Prose</a>
+    <a class="btn" href="#get">Watch the tour</a>
+   </div>
+   <p class="small meta">A beta for friends · macOS on Apple silicon</p>
+  </div>
+  <div>
+   <div class="win" role="img" aria-label="Prose's window: a binder of chapters on the left and a chapter being written on the right, with a fountain pen nib writing the last line.">
+    <div class="bar"><i></i><i></i><i></i><span>Demo Novel — Chapter 1 – The Lamp Goes Dark</span></div>
+    <div class="body">
+     <div class="side">
+      <div class="f">Manuscript</div>
+      <div class="d1">▾ Part One</div>
+      <div class="d2 on">Chapter 1 – The Lamp Goes Dark</div>
+      <div class="d2">Chapter 2 – A Stranger with Maps</div>
+      <div class="d2">Chapter 3 – What the Keeper Knew</div>
+      <div class="d1">▸ Part Two</div>
+      <div class="f" style="margin-top:10px">Characters</div>
+      <div class="d1"><b style="background:#6a9fd4"></b>Mara Quill</div>
+      <div class="d1"><b style="background:#d4a24a"></b>Bram Quill</div>
+      <div class="d1"><b style="background:#8bb174"></b>Elias Thorne</div>
+      <div class="f" style="margin-top:10px">Scenes</div>
+      <div class="f">Research</div>
+     </div>
+     <div class="ed">
+      <h4>The Lamp Goes Dark</h4>
+      <h5>The storm</h5>
+      <p>The storm came in sideways, the way it always did on Gullhaven. Mara Quill climbed the hundred and twelve steps of the lighthouse with a lantern in her teeth and found the great lamp <b>cold</b>.</p>
+      <p>Her father, <span class="wl">Bram Quill</span>, was nowhere in the tower.</p>
+      <h5>The reef</h5>
+      <p><span id="typed">Out past the point, a ship’s bell rang once, then twice, then not at all.</span><span class="caret"><span class="pen"><svg aria-hidden="true"><use href="#nib-down"/></svg></span></span></p>
+     </div>
+     <div class="status"><span>Formatted</span><span>412 of 2,000 words</span><span class="meter"><i></i></span></div>
+    </div>
+   </div>
+   <p class="small note">A drawn mock-up of the app. Real screenshots will replace it.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band" aria-labelledby="h-ideas">
+ <div class="wrap ideas">
+  <div>
+   <h2 id="h-ideas">Your writing stays yours</h2>
+   <div class="idea"><svg aria-hidden="true"><use href="#nib-up"/></svg><h3>Plain Markdown, in an ordinary folder</h3><p>Every chapter is a text file you can open in any editor, today or in twenty years. Nothing is locked inside a database.</p></div>
+   <div class="idea"><svg aria-hidden="true"><use href="#nib-up"/></svg><h3>Everything else sits beside your files</h3><p>The order of your binder, tags, notes, comments, drafts and corkboards live in a hidden <code>.prose</code> folder, never inside your text.</p></div>
+   <div class="idea"><svg aria-hidden="true"><use href="#nib-up"/></svg><h3>No server, no account</h3><p>Keep the folder in iCloud Drive or Dropbox and it syncs. Collaborators get Word, PDF or Prose packages and send them back.</p></div>
+  </div>
+  <div class="tree" role="img" aria-label="A Prose project on disk: folders of Markdown files, with a hidden .prose folder beside them.">
+   <div>Demo Novel/</div>
+   <div>&nbsp;&nbsp;Manuscript/</div>
+   <div>&nbsp;&nbsp;&nbsp;&nbsp;Part One/</div>
+   <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chapter 1 – The Lamp Goes Dark.md</div>
+   <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chapter 2 – A Stranger with Maps.md</div>
+   <div>&nbsp;&nbsp;Characters/</div>
+   <div>&nbsp;&nbsp;&nbsp;&nbsp;Mara Quill.md</div>
+   <div>&nbsp;&nbsp;Research/</div>
+   <div class="dim">&nbsp;&nbsp;.prose/<span class="lbl">order, tags, notes, comments, drafts</span></div>
+   <div class="sync">In iCloud Drive or Dropbox, so it’s on every Mac you use.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band feat" id="features" aria-labelledby="h-feat">
+ <div class="wrap">
+  <h2 id="h-feat">Built for the long haul</h2>
+  <div class="show">
+   <article>
+    <div class="vig v-flow" aria-hidden="true">
+     <p>…and found the great lamp cold. Her father was nowhere in the tower.</p>
+     <div class="dv">Chapter 2 – A Stranger with Maps</div>
+     <p>The mapmaker came on the Thursday boat, with a case of charts and no luggage.</p>
+    </div>
+    <h3>Flow</h3>
+    <p>A whole folder as one continuous document, like Scrivener’s Scrivenings. Outline view lets you drag sections into a new order.</p>
+   </article>
+   <article>
+    <div class="vig v-cork" aria-hidden="true">
+     <div class="lane"><span>Act one</span><div class="cd c1"><b>Storm night</b>The lamp fails.</div><div class="cd c2"><b>Morning</b>Bram is gone.</div></div>
+     <div class="lane"><span>Act two</span><div class="cd c3"><b>The false chart</b>Thorne’s map lies.</div><div class="cd c1"><b>Midnight cargo</b>Lights on the reef.</div></div>
+     <div class="lane"><span>Act three</span><div class="cd c2"><b>Lighting the lamp</b>Mara climbs.</div></div>
+    </div>
+    <h3>Corkboard</h3>
+    <p>Cards with covers, in a grid, placed freely, or in Lanes for a timeline or a kanban board.</p>
+   </article>
+   <article>
+    <div class="vig v-rev" aria-hidden="true">
+     <p>Mara climbed the <del>hundred</del> <ins>hundred and twelve</ins> steps and found the great lamp <mark>cold</mark>.</p>
+     <div class="bub"><b>Elias:</b> Is “cold” enough? Maybe “dark and cold”.</div>
+     <div class="acts"><span>Accept</span><span>Reject</span></div>
+    </div>
+    <h3>Comments, drafts and review</h3>
+    <p>Send a chapter as Word or PDF, bring the marked-up copy back as a draft, and review it change by change.</p>
+   </article>
+  </div>
+  <div class="more">
+   <div><h3>The binder</h3><p>Folders and documents in your order, one- or two-pane sidebar, projects that group folders, tags, categories and folder colours.</p></div>
+   <div><h3>A calm editor</h3><p>Source, Preview and Formatted modes. Highlights, images, tables, a split editor, tabs and composition mode.</p></div>
+   <div><h3>Find and link</h3><p>Search the whole project, and link documents to each other as you write.</p></div>
+   <div><h3>Notes and targets</h3><p>Notes beside every document, word targets for each one and for the day, and statistics.</p></div>
+   <div><h3>Export</h3><p>The finished book as print-ready PDF, EPUB, Word, HTML or plain text.</p></div>
+   <div><h3>Themes</h3><p>Prose, Paper, Slate, Typewriter and Midnight, light and dark. Add your own CSS, or bring an Obsidian theme.</p></div>
+   <div><h3>Scratchpad</h3><p>A floating window for quick notes, always one keystroke away.</p></div>
+   <div><h3>AI that never touches your text</h3><p>The optional Prose Companion, a separate app, leaves comments and suggestions for you to review. Off until you allow it.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band scriv" aria-labelledby="h-scriv">
+ <div class="wrap">
+  <div>
+   <h2 id="h-scriv">Coming from Scrivener?</h2>
+   <p>Choose <span class="menu">File ▸ Import Scrivener Project…</span> and your Scrivener 3 project arrives as plain Markdown, with its structure intact.</p>
+  </div>
+  <div class="flowrow" aria-label="What comes across from Scrivener">
+   <span>Binder</span><span>Text</span><span>Comments</span><span>Notes</span><span>Labels</span><span>Keywords</span><i>→ Prose</i>
+  </div>
+ </div>
+</section>
+
+<section class="band get" id="get" aria-labelledby="h-get">
+ <div class="wrap">
+  <h2 id="h-get">Get Prose</h2>
+  <div class="gets">
+   <article>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg></div>
+    <h3>Download for Mac</h3>
+    <p>The beta as a disk image. Needs macOS on Apple silicon.</p>
+    <span class="soon">Coming soon</span>
+    <a class="btn primary" aria-disabled="true" href="#get">Download .dmg</a>
+   </article>
+   <article>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div>
+    <h3>Watch the tour</h3>
+    <p>A short video on YouTube: a project from first chapter to finished book.</p>
+    <span class="soon">Coming soon</span>
+    <a class="btn" aria-disabled="true" href="#get">Watch on YouTube</a>
+   </article>
+   <article>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
+    <h3>Read the manual</h3>
+    <p>Everything Prose does, as a PDF to read or print.</p>
+    <span class="soon">Coming soon</span>
+    <a class="btn" aria-disabled="true" href="#get">Manual (PDF)</a>
+   </article>
+  </div>
+  <p class="small gate">Prose isn’t notarised by Apple yet. The first time you open it, macOS will refuse; go to System Settings ▸ Privacy &amp; Security and choose Open Anyway.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-stand">
+ <div class="wrap stand">
+  <div>
+   <h2 id="h-stand">Where Prose stands</h2>
+   <p class="big">Beta 0.0.1</p>
+   <p>It works, it’s in daily use, and it still has rough edges. The manual lists the known ones.</p>
+  </div>
+  <div class="road">
+   <div><b>Now</b><span>Mac only, on Apple silicon. Everything on this page.</span></div>
+   <div><b>Next</b><span>A signed, notarised download with automatic updates.</span></div>
+   <div><b>Planned</b><span>iPad and iPhone, grammar checking, several windows, and a way for AI assistants to work with your project.</span></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <h2>Thanks for trying Prose.</h2>
+   <p>It’s early, and it’s shared with friends first. Tell me what works and what doesn’t.</p>
+   <div class="fl"><a href="#features">Features</a><a href="#get">Download</a><a href="#get">Tour</a><a href="#get">Manual</a></div>
+  </div>
+  <div class="rest" aria-hidden="true"><svg><use href="#nib-up"/></svg></div>
+ </div>
+</footer>
+
+<script>
+{
+ const el=document.getElementById('typed');
+ const text=el.textContent;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!still){
+  el.textContent='';
+  let i=0;
+  const step=()=>{
+   if(i>=text.length)return;
+   el.textContent=text.slice(0,++i);
+   const c=text[i-1];
+   setTimeout(step,c===','?320:c===' '?90:45+Math.random()*70);
+  };
+  setTimeout(step,900);
+ }
+}
+</script>
+</body>
+</html>

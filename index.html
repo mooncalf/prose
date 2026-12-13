@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prose website</title>
-<meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by a drawn review of readers' changes and comments, the features, a download section and the beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
+<meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by a screenshot of readers' changes and comments under review, the features, a download section and the beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Prose is a Mac app for long writing, in plain Markdown files.">
@@ -101,37 +101,11 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 @media(min-width:900px){.rev .top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .rev h2{margin-bottom:0}
 .rev .top p{color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
-.rw{container-type:inline-size;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 30px 60px -30px rgba(40,25,10,.4),0 8px 18px -12px rgba(40,25,10,.2);font-family:var(--sans);overflow:hidden}
-.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;background:var(--draft-tint);border-bottom:1px solid color-mix(in srgb,var(--draft) 30%,transparent);font-size:13px}
-.rbar strong{color:var(--draft);font-weight:600}
-.rbar .sp{flex:1}
-.seg{display:inline-flex;border:1px solid color-mix(in srgb,var(--draft) 35%,transparent);border-radius:7px;overflow:hidden}
-.seg span{padding:3px 10px;color:var(--muted)}.seg span:first-child{background:var(--draft);color:var(--on-draft)}
-.rbtn{padding:4px 12px;border-radius:7px;background:var(--draft);color:var(--on-draft);font-weight:600}
-.rbody{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px)}
-.dl{background:var(--side);border-right:1px solid var(--line);padding:14px 10px;font-size:13px}
-.dl>b{display:block;font-size:12px;color:var(--muted);padding:0 6px 8px}
-.dr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;padding:8px 6px;border-radius:7px;align-items:center}
-.dr.on{background:var(--sel)}
-.dr i{grid-row:span 2;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 10px var(--sans);font-style:normal;color:#fff}
-.dr small{color:var(--muted);font-size:12px}
-.txt{padding:clamp(18px,3cqi,32px) clamp(18px,3.5cqi,40px);font:clamp(14px,1.9cqi,16.5px)/1.75 var(--serif)}
-.txt h4{font-size:1.5em;margin:0 0 .6em;line-height:1.1;padding-bottom:.25em;background:linear-gradient(to right,var(--accent),transparent 50%) left bottom/100% 2px no-repeat}
-.txt p+p{margin-top:.8em}
-.txt del{color:var(--del);background:var(--del-bg);text-decoration-thickness:1.5px;border-radius:2px}
-.txt ins{color:var(--add);background:var(--add-bg);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:2px}
-.txt mark{background:color-mix(in srgb,#f0be50 32%,transparent);color:inherit;border-radius:2px}
-.ch{display:inline-flex;gap:3px;vertical-align:1px;margin:0 2px;font:600 11px var(--sans)}
-.ch u{text-decoration:none;padding:0 6px;border-radius:99px;color:#fff;line-height:18px}
-.ch b{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--muted);background:var(--bg)}
-.ch b:first-of-type{color:var(--add)}
-.mg{border-left:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;line-height:1.45;background:var(--bg)}
-.cm{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--side)}
-.cm b{font-weight:600}.cm small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
-.cm .re{margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
-.p1{background:#3f6fb5}.p2{background:#8a4f9e}.p3{background:#b7791f}
-@container (max-width:860px){.rbody{grid-template-columns:minmax(0,1fr) minmax(0,210px)}.dl{display:none}}
-@container (max-width:560px){.rbody{grid-template-columns:minmax(0,1fr)}.mg{border-left:0;border-top:1px solid var(--line)}}
+.shot{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(40,25,10,.45),0 8px 18px -12px rgba(40,25,10,.25);background:var(--bg)}
+.shot img{display:block;width:100%;height:auto}
+.tl{position:absolute;top:2.55%;width:.94%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ec6a5e}
+.tl+.tl{background:#f4bf4f}.tl+.tl+.tl{background:#61c554}
+@media(max-width:700px){.tl{display:none}}
 .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:clamp(28px,4vw,44px)}
 .steps div{position:relative;padding:18px 18px 0 0}
 .steps div::before{content:"";position:absolute;left:0;right:22px;top:0;height:2px;background:linear-gradient(to right,var(--draft),color-mix(in srgb,var(--draft) 15%,transparent))}
@@ -289,29 +263,16 @@ footer .fl a:hover{color:#fff}
    <h2 id="h-rev">Send it to every reader. Review it all in one place.</h2>
    <p>Your readers mark up a copy in Word, Google Docs, a PDF app or Prose. Prose brings each copy back as a draft, with every change and comment credited to whoever made it, and you decide what stays.</p>
   </div>
-  <div class="rw" role="img" aria-label="Reviewing a chapter in Prose: drafts back from three readers listed on the left, their changes struck through and underlined in the text with accept and reject buttons, and their comments in the margin.">
-   <div class="rbar"><strong>Reviewing Chapter 1 · Readers’ notes against main</strong><span class="sp"></span><span class="seg"><span>Inline</span><span>Side by side</span></span><span>5 to decide</span><span class="rbtn">Accept all</span></div>
-   <div class="rbody">
-    <div class="dl">
-     <b>Drafts</b>
-     <div class="dr"><i class="p1">W</i><span>Sam</span><small>Word · back · 6 changes</small></div>
-     <div class="dr"><i class="p2">PDF</i><span>Priya</span><small>PDF · back · 4 changes</small></div>
-     <div class="dr"><i class="p3">P</i><span>Jo</span><small>Prose package · sent</small></div>
-     <div class="dr on" style="margin-top:8px"><i style="background:var(--draft)">✓</i><span>Readers’ notes</span><small>Sam and Priya merged</small></div>
-    </div>
-    <div class="txt">
-     <h4>The Lamp Goes Dark</h4>
-     <p>The storm came in sideways<ins> off the sea</ins><span class="ch"><u class="p1">Sam</u><b>✓</b><b>✕</b></span>, the way it always did on Gullhaven. Mara Quill climbed the hundred and twelve steps of the lighthouse with a lantern in her teeth and found the great lamp <mark>cold</mark>.</p>
-     <p>Her father<del>, Bram Quill,</del><span class="ch"><u class="p2">Priya</u><b>✓</b><b>✕</b></span> was nowhere in the tower. <ins>His coat still hung by the door.</ins><span class="ch"><u class="p1">Sam</u><b>✓</b><b>✕</b></span></p>
-     <p>Out past the point, a ship’s bell rang once, then twice, <del>then</del><ins>and then</ins><span class="ch"><u class="p2">Priya</u><b>✓</b><b>✕</b></span> not at all.</p>
-    </div>
-    <div class="mg">
-     <div class="cm"><small>Priya · from the PDF</small>Is “cold” enough? Maybe “dark and cold”.<div class="re"><b>You:</b> Keeping cold, it’s the last word for a reason.</div></div>
-     <div class="cm"><small>Sam · from Word</small>Love this opening. The bell made me shiver.</div>
-    </div>
-   </div>
-  </div>
-  <p class="small note">Sample text and readers.</p>
+  <figure class="shot" style="margin:0">
+   <picture>
+    <source media="(max-width:700px) and (prefers-color-scheme: dark)" srcset="img/review-dark-narrow.webp" width="1550" height="1155">
+    <source media="(max-width:700px)" srcset="img/review-light-narrow.webp" width="1550" height="1155">
+    <source media="(prefers-color-scheme: dark)" srcset="img/review-dark.webp" width="2000" height="1250">
+    <img src="img/review-light.webp" width="2000" height="1250" loading="lazy" alt="Prose reviewing a chapter: changes from two readers, Sam and Priya, struck through and underlined in the text with each reader’s name and accept and reject buttons, and their comments in the Comments tool on the right.">
+   </picture>
+   <i class="tl" style="left:1.6%"></i><i class="tl" style="left:3.15%"></i><i class="tl" style="left:4.7%"></i>
+  </figure>
+  <p class="small note">Prose itself, reviewing a chapter. The readers and their notes are examples.</p>
   <div class="steps">
    <div><h3>Send</h3><p>Make a draft and send it as a Word file, a PDF or a Prose package, to as many readers as you like.</p></div>
    <div><h3>They mark it up</h3><p>With Track Changes in Word, Suggesting in Google Docs, the markup tools in Preview or Acrobat, or in Prose.</p></div>

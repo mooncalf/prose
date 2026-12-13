@@ -107,6 +107,21 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 .parts h3{font-size:19px;margin-bottom:6px}
 .parts p{color:var(--muted);font-size:16px}
 
+/* Claude and the companion */
+.ai-band{background:var(--bg)}
+.ai-band .top{display:grid;gap:18px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+@media(min-width:900px){.ai-band .top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.ai-band h2{margin-bottom:0}
+.ai-band .top p{color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
+.pair{display:flex;gap:clamp(12px,1.6vw,20px);align-items:flex-start}
+.pair .main{flex:1.6 1 0}
+.pair .side{flex:.6676 1 0}
+@media(max-width:700px){.pair{flex-direction:column;align-items:center}.pair .main,.pair .side{flex:none}.pair .main{width:100%}.pair .side{width:min(100%,300px)}}
+.pts{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:clamp(28px,4vw,44px)}
+.pts div{border-top:2px solid color-mix(in srgb,var(--accent) 55%,transparent);padding-top:14px}
+.pts h3{font-size:19px;margin-bottom:6px}
+.pts p{color:var(--muted);font-size:16px}
+
 /* review: the round trip */
 .rev{background:var(--hero)}
 .rev .top{display:grid;gap:18px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
@@ -302,12 +317,12 @@ footer .fl a:hover{color:#fff}
   </div>
   <figure class="shot" style="margin:0">
    <picture>
-    <source media="(max-width:700px) and (prefers-color-scheme: dark)" srcset="img/review-dark-narrow.webp" width="1550" height="1155">
-    <source media="(max-width:700px)" srcset="img/review-light-narrow.webp" width="1550" height="1155">
+    <source media="(max-width:700px) and (prefers-color-scheme: dark)" srcset="img/review-dark-narrow.webp" width="1400" height="1430">
+    <source media="(max-width:700px)" srcset="img/review-light-narrow.webp" width="1400" height="1430">
     <source media="(prefers-color-scheme: dark)" srcset="img/review-dark.webp" width="2000" height="1250">
-    <img src="img/review-light.webp" width="2000" height="1250" loading="lazy" alt="Prose reviewing a chapter: changes from two readers, Sam and Priya, struck through and underlined in the text with each reader’s name and accept and reject buttons, and their comments in the Comments tool on the right.">
+    <img src="img/review-light.webp" width="2000" height="1250" loading="lazy" alt="Prose reviewing a chapter: a bar above the text says five changes are left to decide, with Inline and Side by Side, Accept All and Done. Changes from two readers, Sam and Priya, are struck through and underlined in the text with each reader’s name and accept and reject buttons, and their comments are in the Comments tool on the right.">
    </picture>
-   <i class="tl" style="left:1.6%"></i><i class="tl" style="left:3.15%"></i><i class="tl" style="left:4.7%"></i>
+   <i class="tl" style="left:1.67%;top:2.67%;width:1%"></i><i class="tl" style="left:3.33%;top:2.67%;width:1%"></i><i class="tl" style="left:5%;top:2.67%;width:1%"></i>
   </figure>
   <p class="small note">Prose itself, reviewing a chapter. The readers and their notes are examples.</p>
   <div class="steps">
@@ -315,6 +330,40 @@ footer .fl a:hover{color:#fff}
    <div><h3>They mark it up</h3><p>With Track Changes in Word, Suggesting in Google Docs, the markup tools in Preview or Acrobat, or in Prose.</p></div>
    <div><h3>Bring it back</h3><p>Prose reads in every change and comment, with replies, and notes who made each one.</p></div>
    <div><h3>Decide</h3><p>Accept or reject change by change, inline or side by side. Compare two readers’ drafts and take the best of each.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ai-band" id="claude" aria-labelledby="h-ai">
+ <div class="wrap">
+  <div class="top">
+   <h2 id="h-ai">And if you use Claude, it can be one of your readers.</h2>
+   <p>The Prose Companion is a small app that sits beside Prose and works with the Claude account you already have. Claude’s notes and suggested edits land right in Prose’s margin, like an editor’s or a beta reader’s, and nothing in your text changes until you say so.</p>
+  </div>
+  <div class="pair">
+   <figure class="shot main" style="margin:0">
+    <picture>
+     <source media="(max-width:700px) and (prefers-color-scheme: dark)" srcset="img/claude-dark-narrow.webp" width="1840" height="1500">
+     <source media="(max-width:700px)" srcset="img/claude-light-narrow.webp" width="1840" height="1500">
+     <source media="(prefers-color-scheme: dark)" srcset="img/claude-dark.webp" width="2000" height="1250">
+     <img src="img/claude-light.webp" width="2000" height="1250" loading="lazy" alt="Prose with Chapter 1 open. Two passages are highlighted, and in the margin Claude, marked AI, suggests replacing “clutching the lantern tightly in her hand” with “clutching the lantern”, explains why, and offers an Apply button.">
+    </picture>
+    <i class="tl" style="left:1.67%;top:2.67%;width:1%"></i><i class="tl" style="left:3.33%;top:2.67%;width:1%"></i><i class="tl" style="left:5%;top:2.67%;width:1%"></i>
+   </figure>
+   <figure class="shot side" style="margin:0">
+    <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="img/companion-dark.webp" width="888" height="1330">
+     <img src="img/companion-light.webp" width="888" height="1330" loading="lazy" alt="The Prose Companion window: working on Chapter 1, with Line edit chosen as the focus, medium strength and Keep my voice ticked. A run of suggested edits has finished: 2 added, to apply from Prose’s comment margin.">
+    </picture>
+    <i class="tl" style="left:4.5%;top:2.86%;width:2.7%"></i><i class="tl" style="left:9%;top:2.86%;width:2.7%"></i><i class="tl" style="left:13.5%;top:2.86%;width:2.7%"></i>
+   </figure>
+  </div>
+  <p class="small note">Prose and the Prose Companion, with Claude’s own suggestions on the sample chapter.</p>
+  <div class="pts">
+   <div><h3>Your Claude account</h3><p>The companion uses the Claude account you already have, so there’s nothing else to sign up for. AI stays off until you allow it for a project.</p></div>
+   <div><h3>Choose the kind of edit</h3><p>Developmental, line edit, copyedit, continuity or dialogue, from a light touch to heavy. Keep my voice tells Claude to fix problems, not rewrite you.</p></div>
+   <div><h3>Notes where you write</h3><p>Claude’s comments and suggestions sit next to the words they’re about, marked as Claude’s. No pasting chapters into a chat and back.</p></div>
+   <div><h3>Apply what you like</h3><p>Each suggested edit has an Apply button, and every change can be undone. Or ask for a feedback draft and review it like any reader’s.</p></div>
   </div>
  </div>
 </section>
@@ -355,7 +404,7 @@ footer .fl a:hover{color:#fff}
    <div><h3>Export</h3><p>The finished book as print-ready PDF, EPUB, Word, HTML or plain text.</p></div>
    <div><h3>Composition mode</h3><p>Everything but your words fades away, for when it’s time to write.</p></div>
    <div><h3>Scratchpad</h3><p>A floating window for quick notes, always one keystroke away.</p></div>
-   <div><h3>AI that never touches your text</h3><p>The optional Prose Companion, a separate app, leaves comments and suggestions for you to review. Off until you allow it.</p></div>
+   <div><h3>AI that never touches your text</h3><p>The optional <a href="#claude">Prose Companion</a> leaves Claude’s comments and suggestions for you to review. Off until you allow it.</p></div>
   </div>
  </div>
 </section>

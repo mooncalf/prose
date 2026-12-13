@@ -1,10 +1,11 @@
 import json, os, shutil, random, string, sys
-src = os.path.expanduser('~/Prose/Demo Novel/Manuscript')
+src = os.path.expanduser('~/Prose/Demo Novel')
 root = sys.argv[1]
-proj = os.path.join(root, 'Gullhaven')
+novel = os.path.join(root, 'Gullhaven')
+proj = os.path.join(novel, 'Manuscript')
 if os.path.exists(root): shutil.rmtree(root)
 os.makedirs(root)
-shutil.copytree(src, proj)
+shutil.copytree(src, novel)
 meta = os.path.join(proj, '.prose')
 for d in ('drafts', 'comments'):
     shutil.rmtree(os.path.join(meta, d), ignore_errors=True)
@@ -30,6 +31,16 @@ She struck a match. The wind took it. She struck another and cupped it close, an
 Out past the point, a ship's bell rang once, then twice, then not at all.
 
 Mara knew every rock on that reef by name. Her father had taught them to her the way other fathers taught prayers.
+
+## The logbook
+
+The last entry was dated the night before. *Wind north-east, rising. Lamp trimmed at six. A ship without lights off the Teeth, and a man on the shore with a lantern, signalling.*
+
+### The missing page
+
+The page after it had been cut out with a knife, close to the spine, so neatly that she nearly missed it.
+
+She read the entry three times. Then she closed the book, put it inside her coat, and went down the hundred and twelve steps to find out who had been on the shore.
 """
 open(chapter, 'w').write(base)
 
@@ -118,4 +129,12 @@ for (a, b, author, deleted), (old, new) in zip(spans, SAM + PRI):
     at = i + p; ins = new[p:len(new) - s]
     fixed.append((at, at + len(ins), author, False) if ins else (at - 1, at + 1, author, True))
 make_draft('Readers’ notes', None, 'local', {'kind': 'local'}, t, spans=fixed, comments=[C_PRI, C_SAM])
-print(proj)
+import uuid
+pid = str(uuid.uuid4())
+os.makedirs(os.path.join(root, 'projects'), exist_ok=True)
+json.dump({'format': 1, 'id': pid, 'name': 'Gullhaven', 'order': 1,
+           'folders': [os.path.join(novel, f) for f in ('Manuscript', 'Characters', 'Scenes', 'Research')],
+           'targets': {'project': {'words': 90000}, 'session': {'words': 1000}},
+           'created': '2026-12-01T09:00:00.000Z', 'updated': '2026-12-01T09:00:00.000Z'},
+          open(os.path.join(root, 'projects', pid + '.json'), 'w'), indent=2)
+print(pid)

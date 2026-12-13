@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Prose website</title>
-<meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by a screenshot of readers' changes and comments under review, the features, a download section and the beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
+<meta name="claude:search" content="A product website mock-up for Prose, a Markdown writing app for the Mac. A large fountain pen nib writes into a drawn app window, followed by a screenshot of the editor, a screenshot of readers' changes and comments under review, the features, a download section and the beta status. Warm off-white with a terracotta accent and serif type, warm brown at night. A landing page or home page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Prose is a Mac app for long writing, in plain Markdown files.">
+<meta name="description" content="Prose is a Mac app for writing a long book, from first chapter to finished book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -95,8 +95,20 @@ h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
 .note{margin-top:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){.caret::before{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
 
+/* the editor */
+.ed-band{background:var(--bg)}
+.ed-band .top{display:grid;gap:18px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+@media(min-width:900px){.ed-band .top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.ed-band h2{margin-bottom:0}
+.ed-band .top p{color:var(--muted);font-size:clamp(17px,1.5vw,19px)}
+.parts{display:grid;gap:22px 18px;margin-top:22px}
+@media(min-width:900px){.parts{grid-template-columns:17.3fr 18.1fr 47.2fr 17.4fr;gap:0}.parts div{padding:16px 16px 0 0;border-top:2px solid color-mix(in srgb,var(--accent) 55%,transparent)}.parts div+div{margin-left:10px}}
+@media(max-width:899px){.parts{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.parts div{border-top:2px solid color-mix(in srgb,var(--accent) 55%,transparent);padding-top:12px}}
+.parts h3{font-size:19px;margin-bottom:6px}
+.parts p{color:var(--muted);font-size:16px}
+
 /* review: the round trip */
-.rev{background:var(--bg)}
+.rev{background:var(--hero)}
 .rev .top{display:grid;gap:18px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
 @media(min-width:900px){.rev .top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .rev h2{margin-bottom:0}
@@ -208,15 +220,15 @@ footer .fl a:hover{color:#fff}
  <div class="wrap band" style="padding-block:0">
   <a class="brand" href="#top" aria-label="Prose, home"><svg aria-hidden="true"><use href="#nib-up"/></svg>Prose</a>
   <span class="tag">Beta</span>
-  <div class="links"><a href="#review">Review</a><a href="#features">Features</a><a href="#get">Get Prose</a></div>
+  <div class="links"><a href="#writing">Writing</a><a href="#review">Review</a><a href="#features">Features</a><a href="#get">Get Prose</a></div>
  </div>
 </nav>
 
 <header class="hero band" id="top">
  <div class="wrap">
   <div>
-   <h1>Write your book in plain Markdown.</h1>
-   <p class="lede">Prose is a Mac app for long work: novels, non-fiction, theses. It gives you Scrivener’s binder, corkboard and drafts around a calm, modern editor, and keeps every word in ordinary files you own.</p>
+   <h1>From first chapter to finished book.</h1>
+   <p class="lede">Prose is a Mac app for novels, non-fiction and theses. Shape the book on the corkboard, write on a calm page, send chapters to your readers and review their notes, then export the finished book as a print PDF, EPUB or Word file.</p>
    <div class="ctas">
     <a class="btn primary" href="#get">Get Prose</a>
     <a class="btn" href="#get">Watch the tour</a>
@@ -256,6 +268,31 @@ footer .fl a:hover{color:#fff}
   </div>
  </div>
 </header>
+
+<section class="band ed-band" id="writing" aria-labelledby="h-ed">
+ <div class="wrap">
+  <div class="top">
+   <h2 id="h-ed">A quiet page, with everything in reach.</h2>
+   <p>Your folders and chapters on the left, the page in the middle, the outline on the right. When you just want to write, Hide Panels (⌃⌘S) clears everything but the page.</p>
+  </div>
+  <figure class="shot" style="margin:0">
+   <picture>
+    <source media="(max-width:700px) and (prefers-color-scheme: dark)" srcset="img/editor-dark-narrow.webp" width="1330" height="1320">
+    <source media="(max-width:700px)" srcset="img/editor-light-narrow.webp" width="1330" height="1320">
+    <source media="(prefers-color-scheme: dark)" srcset="img/editor-dark.webp" width="2000" height="1250">
+    <img src="img/editor-light.webp" width="2000" height="1250" loading="lazy" alt="The Prose window: a project’s folders on the left, the chapters of Part One listed beside them with their first words and word counts, Chapter 1 open in the middle with its headings underlined, and the chapter’s outline on the right.">
+   </picture>
+   <i class="tl" style="left:1.39%;top:2.2%;width:.83%"></i><i class="tl" style="left:2.78%;top:2.2%;width:.83%"></i><i class="tl" style="left:4.17%;top:2.2%;width:.83%"></i>
+  </figure>
+  <div class="parts">
+   <div><h3>Folders</h3><p>Your manuscript, characters, scenes and research, side by side in one project.</p></div>
+   <div><h3>Chapters</h3><p>Each with its first words, word count and tag colours. Drag to reorder.</p></div>
+   <div><h3>The page</h3><p>Formatted mode hides the Markdown as you type, so you see only your words. Source and Preview are a click away.</p></div>
+   <div><h3>Outline</h3><p>Every heading in the chapter. Click to jump there, or drag to move a whole section.</p></div>
+  </div>
+  <p class="small note">Prose itself, with the sample novel. The text is made up.</p>
+ </div>
+</section>
 
 <section class="band rev" id="review" aria-labelledby="h-rev">
  <div class="wrap">
